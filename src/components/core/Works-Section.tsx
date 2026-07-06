@@ -113,14 +113,14 @@ export default function WorksSection() {
                     }`}
                 >
                     <div className="md:col-span-9 space-y-3 sm:space-y-4">
-                        <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-[#00C9FF] to-[#92FE9D]" />
+                        <div className="w-16 sm:w-20 h-1 bg-linear-to-r from-[#00C9FF] to-[#92FE9D]" />
                         <div className="space-y-1.5 sm:space-y-2">
                             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-zinc-500">
                                 SHOWCASE
                             </span>
                             <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
                                 My Works. <br />
-                                <span className="bg-gradient-to-r from-[#00C9FF] to-[#92FE9D] bg-clip-text text-transparent">
+                                <span className="bg-linear-to-r from-[#00C9FF] to-[#92FE9D] bg-clip-text text-transparent">
                                     Team-built with modern tools.
                                 </span>
                             </h2>
@@ -145,7 +145,7 @@ export default function WorksSection() {
                                     key={project.id}
                                     data-carousel-item
                                     className={`w-full shrink-0 snap-start snap-always
-                                        flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-12 items-stretch min-h-[500px] md:min-h-[550px]
+                                        flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-12 items-stretch min-h-125 md:min-h-137.5
                                         bg-white dark:bg-zinc-800/40 backdrop-blur-md 
                                         border border-zinc-200 dark:border-zinc-700/60
                                         rounded-3xl overflow-hidden p-5 sm:p-7 md:p-8 lg:p-10 
@@ -381,7 +381,7 @@ export default function WorksSection() {
                                 onClick={() => scrollToProject(idx)}
                                 className={`h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                                     activeIndex === idx
-                                        ? "w-8 sm:w-10 bg-gradient-to-r from-[#00C9FF] to-[#92FE9D] opacity-100"
+                                        ? "w-8 sm:w-10 bg-linear-to-r from-[#00C9FF] to-[#92FE9D] opacity-100"
                                         : "w-1.5 sm:w-2 bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400 dark:hover:bg-zinc-500 opacity-60"
                                 }`}
                                 aria-label={`Go to project slide ${idx + 1}`}
