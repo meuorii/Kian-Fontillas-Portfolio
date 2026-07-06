@@ -130,6 +130,74 @@ export const projectsData: ProjectType[] = [
             startTimeline: "May 2026", 
             endTimeline: "Present",
             role: "Full Stack Developer"
-        }
+        },
+    },
+    {
+        id: "face-recognition-attendance-system",
+        title: "Face Recognition Attendance Monitoring System",
+        subtitle: "AI-Powered Biometric Authentication & Liveness Detection Ecosystem",
+        category: "Web Application",
+        description: "A production-grade Capstone Research Project engineered to automate institutional attendance tracking via deep-learning biometric pipelines. Features an ArcFace iResNet-50 backbone optimized for facial identification achieving a 97.00% validation accuracy, demonstrating tight embedding vectors with near-zero cross-identity correlation across verification testing. To mitigate presentation attacks, the system embeds a MobileNetV3 Large anti-spoofing model delivering a 99.33% classification accuracy (correctly identifying 297/300 fake and 299/300 real samples), completely managed via real-time asynchronous inference frames.",
+        technologies: ["React", "JavaScript", "Tailwind CSS", "Flask", "MongoDB", "PyTorch"],
+        slugs: "react,js,tailwind,flask,mongodb,pytorch",
+        links: { 
+            github: "https://github.com/meuorii/Face-Recognition-Attendance-Monitoring-SystemV2", // Adjust if you have a specific repository link
+            live: ""
+        },
+        featured: true,
+        collaborators: [
+            {
+                name: "Charlene Abujen",
+                avatar: "/avatars/ca.png",
+                github: ""
+            },
+            {
+                name: "Ashley Flores",
+                avatar: "/avatars/af.png",
+                github: ""
+            },
+            {
+                name: "Sandara Romanban",
+                avatar: "/avatars/sr.png",
+                github: ""
+            }
+        ], 
+        images: [
+            "/projects/Frams/1.png",
+            "/projects/Frams/2.png",
+            "/projects/Frams/3.png",
+            "/projects/Frams/4.png",
+            "/projects/Frams/5.png",
+            "/projects/Frams/6.png",
+            "/projects/Frams/7.png",
+            "/projects/Frams/8.png",
+            "/projects/Frams/9.png",
+            "/projects/Frams/10.png",
+            "/projects/Frams/11.png",
+            "/projects/Frams/12.png",
+            "/projects/Frams/13.png",
+            "/projects/Frams/14.png",
+            "/projects/Frams/15.png",
+            "/projects/Frams/16.png",
+            "/projects/Frams/17.png",
+            "/projects/Frams/18.png",
+            "/projects/Frams/19.png",
+            "/projects/Frams/20.png",
+            "/projects/Frams/21.png",
+            "/projects/Frams/22.png",
+            "/projects/Frams/23.png",
+            "/projects/Frams/24.png",
+            "/projects/Frams/25.png",
+            "/projects/Frams/26.png",
+            "/projects/Frams/27.png",
+            "/projects/Frams/28.png",
+            "/projects/Frams/29.png",
+            "/projects/Frams/30.png"
+        ],
+        meta: { 
+            startTimeline: "January 2025", 
+            endTimeline: "November 2025", 
+            role: "Project Leader, Full Stack Developer" 
+        },
     }
 ];
