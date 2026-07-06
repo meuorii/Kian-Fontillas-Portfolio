@@ -113,14 +113,14 @@ export default function WorksSection() {
                     }`}
                 >
                     <div className="md:col-span-9 space-y-3 sm:space-y-4">
-                        <div className="w-16 sm:w-20 h-1 bg-linear-to-r from-[#00C9FF] to-[#92FE9D]" />
+                        <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-[#00C9FF] to-[#92FE9D]" />
                         <div className="space-y-1.5 sm:space-y-2">
                             <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-zinc-500">
                                 SHOWCASE
                             </span>
                             <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-tight">
                                 My Works. <br />
-                                <span className="bg-linear-to-r from-[#00C9FF] to-[#92FE9D] bg-clip-text text-transparent">
+                                <span className="bg-gradient-to-r from-[#00C9FF] to-[#92FE9D] bg-clip-text text-transparent">
                                     Team-built with modern tools.
                                 </span>
                             </h2>
@@ -145,7 +145,7 @@ export default function WorksSection() {
                                     key={project.id}
                                     data-carousel-item
                                     className={`w-full shrink-0 snap-start snap-always
-                                        flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-12 items-stretch 
+                                        flex flex-col md:flex-row gap-6 sm:gap-8 lg:gap-12 items-stretch min-h-[500px] md:min-h-[550px]
                                         bg-white dark:bg-zinc-800/40 backdrop-blur-md 
                                         border border-zinc-200 dark:border-zinc-700/60
                                         rounded-3xl overflow-hidden p-5 sm:p-7 md:p-8 lg:p-10 
@@ -229,7 +229,7 @@ export default function WorksSection() {
                                     <div className="flex flex-col flex-1 justify-between pt-2 md:py-1 space-y-4 sm:space-y-6">
                                         <div className="space-y-3 sm:space-y-4">
                                             <div className="flex items-center justify-between gap-2">
-                                                {/* CONDITIONAL ICON CONTAINER - Theme inverted for accessibility */}
+                                                {/* CONDITIONAL ICON CONTAINER */}
                                                 <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider">
                                                     {isMobileProject ? (
                                                         <Smartphone className="w-3.5 h-3.5 text-zinc-900 dark:text-zinc-100" />
@@ -242,15 +242,10 @@ export default function WorksSection() {
                                                 {project.collaborators && project.collaborators.length > 0 ? (
                                                     <div className="flex items-center">
                                                         <div className="flex -space-x-1 overflow-hidden p-0.5">
-                                                            {project.collaborators.map((user, uIdx) => (
-                                                                <a
-                                                                    key={uIdx}
-                                                                    href={user.github}
-                                                                    target="_blank"
-                                                                    rel="noopener noreferrer"
-                                                                    className="relative transition-all duration-300 hover:scale-110 hover:z-30 block group/avatar"
-                                                                    title={`Open ${user.name}'s Profile`}
-                                                                >
+                                                            {project.collaborators.map((user, uIdx) => {
+                                                                const hasGithub = user.github && user.github.trim() !== "";
+                                                                
+                                                                const avatarContent = (
                                                                     <div className="relative h-5 w-5 rounded-full ring-2 ring-white dark:ring-zinc-800 overflow-hidden group-hover/avatar:ring-[#00C9FF]/50">
                                                                         <Image
                                                                             src={user.avatar}
@@ -260,8 +255,37 @@ export default function WorksSection() {
                                                                             className="object-cover"
                                                                         />
                                                                     </div>
-                                                                </a>
-                                                            ))}
+                                                                );
+
+                                                                if (hasGithub) {
+                                                                    return (
+                                                                        <a
+                                                                            key={uIdx}
+                                                                            href={user.github}
+                                                                            target="_blank"
+                                                                            rel="noopener noreferrer"
+                                                                            className="relative transition-all duration-300 hover:scale-110 hover:z-30 block group/avatar"
+                                                                            title={`Open ${user.name}'s Profile`}
+                                                                        >
+                                                                            {avatarContent}
+                                                                        </a>
+                                                                    );
+                                                                } else {
+                                                                    return (
+                                                                        <div
+                                                                            key={uIdx}
+                                                                            className="relative transition-all duration-300 hover:scale-110 hover:z-30 block group/avatar cursor-help"
+                                                                            title={user.name}
+                                                                        >
+                                                                            {avatarContent}
+                                                                            {/* Custom CSS tool-tip dynamic fallback if native title behaves strangely */}
+                                                                            <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 w-max opacity-0 group-hover/avatar:opacity-100 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] font-medium px-1.5 py-0.5 rounded shadow-md transition-opacity duration-200 z-50">
+                                                                                {user.name}
+                                                                            </span>
+                                                                        </div>
+                                                                    );
+                                                                }
+                                                            })}
                                                         </div>
                                                     </div>
                                                 ) : (
@@ -280,7 +304,7 @@ export default function WorksSection() {
                                                 </p>
                                             </div>
 
-                                            <p className="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal line-clamp-4 md:line-clamp-5 lg:line-clamp-6">
+                                            <p className="text-xs sm:text-[13px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
                                                 {project.description}
                                             </p>
                                         </div>
@@ -290,13 +314,13 @@ export default function WorksSection() {
                                             <div className="flex items-center min-h-6 overflow-hidden">
                                                 {project.slugs && (
                                                     <>
-                                                        {/* Light Mode Layout: Shows darker badge theme */}
+                                                        {/* Light Mode Layout */}
                                                         <img
                                                             src={`https://skillicons.dev/icons?i=${project.slugs}&theme=dark`}
                                                             alt={`${project.title} development bundle badges`}
                                                             className="h-6 sm:h-7 object-contain opacity-90 group-hover:opacity-100 transition-all duration-300 dark:hidden"
                                                         />
-                                                        {/* Dark Mode Layout: Shows lighter badge theme */}
+                                                        {/* Dark Mode Layout */}
                                                         <img
                                                             src={`https://skillicons.dev/icons?i=${project.slugs}&theme=light`}
                                                             alt={`${project.title} development bundle badges`}
@@ -357,7 +381,7 @@ export default function WorksSection() {
                                 onClick={() => scrollToProject(idx)}
                                 className={`h-1.5 rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                                     activeIndex === idx
-                                        ? "w-8 sm:w-10 bg-linear-to-r from-[#00C9FF] to-[#92FE9D] opacity-100"
+                                        ? "w-8 sm:w-10 bg-gradient-to-r from-[#00C9FF] to-[#92FE9D] opacity-100"
                                         : "w-1.5 sm:w-2 bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400 dark:hover:bg-zinc-500 opacity-60"
                                 }`}
                                 aria-label={`Go to project slide ${idx + 1}`}
