@@ -38,9 +38,9 @@ export default function ThemeToggle() {
 
   return (
     <>
-      <button type="button" onClick={toggleTheme} aria-label="Switch between light and dark theme" title="Switch theme" className="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border text-foreground transition-colors duration-150 hover:bg-secondary">
-        <Moon size={18} aria-hidden="true" className="dark:hidden" />
-        <Sun size={18} aria-hidden="true" className="hidden dark:block" />
+      <button type="button" onClick={toggleTheme} aria-label="Switch between light and dark theme" title="Switch theme" className="motion-control relative inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-border text-foreground hover:bg-secondary">
+        <Moon size={18} aria-hidden="true" className="theme-icon theme-icon-moon" />
+        <Sun size={18} aria-hidden="true" className="theme-icon theme-icon-sun" />
       </button>
       <span role="status" className="sr-only">{status}</span>
     </>

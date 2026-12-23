@@ -1,13 +1,18 @@
 import Hero from "@/components/home/Hero";
 import ProjectCarousel from "@/components/home/SelectedWork";
 import ContactSection from "@/components/contact/ContactSection";
-import { publishedProjects } from "@/data/published-projects";
+import ProjectsUnavailable from "@/components/projects/ProjectsUnavailable";
+import { getPublishedProjects } from "@/lib/projects/repository";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  let projects;
+  try { projects = await getPublishedProjects(); } catch { projects = null; }
   return (
     <>
       <Hero />
-      <ProjectCarousel projects={publishedProjects} />
+      {projects ? <ProjectCarousel projects={projects} /> : <ProjectsUnavailable />}
       <ContactSection />
     </>
   );

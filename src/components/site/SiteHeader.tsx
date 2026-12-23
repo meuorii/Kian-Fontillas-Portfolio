@@ -19,6 +19,7 @@ export default function SiteHeader() {
   const [contactActive, setContactActive] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -41,11 +42,17 @@ export default function SiteHeader() {
       }
     };
     const handlePointer = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false);
+        if (menuRef.current?.contains(document.activeElement) && !(event.target instanceof Element && event.target.closest("a, button, input, select, textarea"))) menuButtonRef.current?.focus();
+      }
     };
     const desktop = window.matchMedia("(min-width: 768px)");
     const handleDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) setMenuOpen(false);
+      if (event.matches) {
+        setMenuOpen(false);
+        if (menuRef.current?.contains(document.activeElement)) headerRef.current?.querySelector<HTMLAnchorElement>('nav[aria-label="Primary"] a')?.focus();
+      }
     };
     document.addEventListener("keydown", handleKey);
     document.addEventListener("pointerdown", handlePointer);
@@ -64,10 +71,10 @@ export default function SiteHeader() {
   };
 
   return (
-    <header ref={headerRef} className="public-container pt-4 sm:pt-5">
+    <header ref={headerRef} className="nav-enter public-container pt-4 sm:pt-5">
       <div className="relative mx-auto flex min-h-16 items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 sm:px-5">
-        <a href="https://github.com/meuorii" target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-11 min-w-0 items-center gap-2.5 rounded-md">
-          <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary text-muted">
+        <a href="https://github.com/meuorii" target="_blank" rel="noopener noreferrer" className="group motion-control inline-flex min-h-11 min-w-0 items-center gap-2.5 rounded-md">
+          <span className="motion-control flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary text-muted [@media(hover:hover)_and_(pointer:fine)]:group-hover:border-muted">
             {avatarFailed ? <FaGithub size={19} aria-hidden="true" /> : (
               // The GitHub avatar endpoint is used directly so it can fail gracefully.
               // eslint-disable-next-line @next/next/no-img-element
@@ -82,8 +89,8 @@ export default function SiteHeader() {
 
         <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 md:flex">
           {links.map(({ label, href }) => (
-            <Link key={label} href={href} onClick={() => navigate(label)} aria-current={active === label ? (label === "Contact" ? "location" : "page") : undefined}
-              className={`relative inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium transition-colors duration-150 hover:bg-secondary hover:text-foreground ${active === label ? "text-foreground after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-focus" : "text-muted"}`}>
+            <Link key={label} href={href} onClick={() => { menuButtonRef.current?.focus(); navigate(label); }} aria-current={active === label ? (label === "Contact" ? "location" : "page") : undefined}
+              className={`motion-control relative inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-secondary hover:text-foreground after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-focus after:transition-opacity after:duration-[var(--motion-base)] ${active === label ? "text-foreground after:opacity-100" : "text-muted after:opacity-0"}`}>
               {label}
             </Link>
           ))}
@@ -91,14 +98,14 @@ export default function SiteHeader() {
         <div className="flex items-center gap-1.5">
           <ThemeToggle />
           <button ref={menuButtonRef} type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}
-            className="inline-flex size-11 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-secondary md:hidden">
+            className="motion-control inline-flex size-11 items-center justify-center rounded-md border border-border text-foreground hover:bg-secondary md:hidden">
             {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
           </button>
         </div>
-        <nav id="mobile-menu" aria-label="Mobile" hidden={!menuOpen} className="absolute inset-x-0 top-[calc(100%+6px)] z-40 rounded-lg border border-border bg-surface p-2 md:hidden">
+        <nav ref={menuRef} id="mobile-menu" aria-label="Mobile" inert={!menuOpen} aria-hidden={!menuOpen} data-open={menuOpen} className="mobile-menu-panel absolute inset-x-0 top-[calc(100%+6px)] z-40 rounded-lg border border-border bg-surface p-2 md:hidden">
           {links.map(({ label, href }) => (
-            <Link key={label} href={href} onClick={() => navigate(label)} aria-current={active === label ? (label === "Contact" ? "location" : "page") : undefined}
-              className={`flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-secondary ${active === label ? "bg-secondary text-foreground" : "text-muted"}`}>
+            <Link key={label} href={href} onClick={() => { menuButtonRef.current?.focus(); navigate(label); }} aria-current={active === label ? (label === "Contact" ? "location" : "page") : undefined}
+              className={`motion-control flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-secondary ${active === label ? "bg-secondary text-foreground" : "text-muted"}`}>
               {label}
             </Link>
           ))}
