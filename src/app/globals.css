@@ -1,138 +1,88 @@
 @import "tailwindcss";
 
-/* ── TAILWIND V4 INTEGRATION ── */
-@theme {
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-secondary: var(--secondary);
   --color-foreground: var(--foreground);
-  
-  /* Layout Surfaces Tokens */
-  --color-card: var(--card-bg);
-  --color-card-border: var(--card-border);
-  --color-card-inner: var(--card-inner-bg);
-  
-  /* Typography Hierarchy Tokens */
-  --color-text-main: var(--text-main);
-  --color-text-muted: var(--text-muted);
-  --color-text-dim: var(--text-dim);
-  
-  --font-sans: Arial, Helvetica, sans-serif;
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: #00C9FF;
+  --color-mint: #92FE9D;
+  --color-focus: var(--focus);
 }
 
-@layer utilities {
-  /* Editorial Typography Headers */
-  .text-works-title {
-    @apply text-zinc-900 dark:text-zinc-50;
-  }
-  .text-works-heading {
-    @apply text-zinc-900 dark:text-zinc-100;
-  }
-  .text-works-description {
-    @apply text-zinc-600 dark:text-zinc-400;
-  }
-  .text-works-link {
-    @apply text-zinc-900 dark:text-zinc-200;
-  }
-
-  /* Structural Container & Borders */
-  .works-card {
-    @apply bg-white dark:bg-zinc-800/40 backdrop-blur-md 
-           border border-zinc-200 dark:border-zinc-700/60
-           shadow-[0_4px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.2)]
-           hover:border-zinc-300 dark:hover:border-zinc-600/80
-           hover:shadow-[0_8px_32px_rgba(0,0,0,0.09)] dark:hover:shadow-[0_32px_64px_rgba(0,0,0,0.25)];
-  }
-
-  .works-canvas-border {
-    @apply border border-zinc-200/50 dark:border-zinc-700/50
-           group-hover:border-zinc-300 dark:group-hover:border-zinc-600;
-  }
-
-  .works-divider {
-    @apply border-zinc-200/55 dark:border-zinc-700/55;
-  }
-
-  /* Mockup Visual Customizer */
-  .works-mockup-bg {
-    @apply bg-white/90 dark:bg-zinc-900/90;
-  }
-  .works-mockup-border {
-    @apply border-zinc-100 dark:border-zinc-800;
-  }
-  .works-mockup-dot {
-    @apply bg-zinc-200 dark:bg-zinc-700;
-  }
-  .bg-canvas-fill {
-    @apply bg-white dark:bg-zinc-900;
-  }
-
-  /* Component UI Element Controls */
-  .ring-avatar-edge {
-    @apply ring-white dark:ring-zinc-800;
-  }
-  .bg-solo-badge {
-    @apply bg-zinc-100 dark:bg-zinc-800;
-  }
-  .bg-works-dot-inactive {
-    @apply bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400 dark:hover:bg-zinc-500;
-  }
-  .works-control-btn {
-    @apply border-zinc-200 dark:border-zinc-700 
-           bg-white/80 dark:bg-zinc-800/80 backdrop-blur-md 
-           hover:border-zinc-300 dark:hover:border-zinc-600 
-           shadow-[0_4px_12px_rgba(0,0,0,0.02)];
-  }
-}
-
-/* ── TAILWIND V4 NATIVE DARK VARIANT OVERRIDE ── */
-@variant dark (&:where(.dark, .dark *));
-
-/* ── LIGHT MODE DEFAULTS ── */
 :root {
-  --background: #FCFCFC;
-  --foreground: #171717;
-  
-  /* Surfaces */
-  --card-bg: rgba(255, 255, 255, 0.8);
-  --card-border: var(--color-zinc-200);
-  --card-inner-bg: var(--color-zinc-50);
-  
-  /* Typography States */
-  --text-main: var(--color-zinc-900);    /* #18181b */
-  --text-muted: var(--color-zinc-600);   /* #52525b */
-  --text-dim: var(--color-zinc-400);     /* #a1a1aa */
+  color-scheme: light;
+  --background: #FAFAFA;
+  --surface: #FFFFFF;
+  --secondary: #F0F0F0;
+  --foreground: #18181B;
+  --muted: #52525B;
+  --border: #E4E4E7;
+  --focus: #007A99;
 }
 
-/* ── CLASS-BASED DARK MODE OVERRIDE ── */
 .dark {
-  --background: #09090b; 
-  --foreground: #ededed;
-  
-  /* Surfaces */
-  --card-bg: rgba(39, 39, 42, 0.4); 
-  --card-border: rgba(63, 63, 70, 0.6); 
-  --card-inner-bg: var(--color-zinc-900);
-  
-  /* Typography States */
-  --text-main: var(--color-zinc-100);    /* #f4f4f5 */
-  --text-muted: var(--color-zinc-400);   /* #a1a1aa */
-  --text-dim: var(--color-zinc-500);     /* #71717a */
+  color-scheme: dark;
+  --background: #09090B;
+  --surface: #18181B;
+  --secondary: #27272A;
+  --foreground: #F4F4F5;
+  --muted: #A1A1AA;
+  --border: #303036;
+  --focus: #00C9FF;
 }
 
-/* Global Smooth Scrolling */
-html {
-  scroll-behavior: smooth !important;
-  scroll-padding-top: 80px;
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body { background: var(--background); color: var(--foreground); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: #92FE9D; color: #18181B; }
+
+.public-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4.5vw, 64px);
 }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+.reading-container {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
 }
 
-/* ── THEME TRANSITION UTILITY ── */
 .theme-transition {
-  transition-property: color, background-color, border-color, fill, stroke, opacity, box-shadow;
-  transition-duration: 300ms;
-  transition-timing-function: ease;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
+
+@keyframes intro-appear {
+  from { opacity: .65; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.intro-appear { animation: intro-appear 450ms ease-out both; }
+
+@keyframes preview-next {
+  from { opacity: .75; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes preview-previous {
+  from { opacity: .75; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.preview-enter-next { animation: preview-next 220ms ease-out; }
+.preview-enter-previous { animation: preview-previous 220ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
