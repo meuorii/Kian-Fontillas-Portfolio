@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import AboutTools from "@/components/home/AboutTools";
 import ProjectCarousel from "@/components/home/SelectedWork";
 import ContactSection from "@/components/contact/ContactSection";
 import ProjectsUnavailable from "@/components/projects/ProjectsUnavailable";
@@ -12,6 +13,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
+      <AboutTools />
       {projects ? <ProjectCarousel projects={projects} /> : <ProjectsUnavailable />}
       <ContactSection />
     </>

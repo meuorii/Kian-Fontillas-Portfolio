@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
+import { githubAvatarUrl } from "@/data/site-links";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -12,6 +13,7 @@ const themeScript = `(function(){var t;try{t=localStorage.getItem('theme')}catch
 export const metadata: Metadata = {
   title: "Kian Fontillas | Portfolio",
   description: "Personal portfolio showcasing full-stack web and mobile applications, custom digital tools, and engineering projects.",
+  icons: { icon: githubAvatarUrl },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

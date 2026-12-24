@@ -26,8 +26,8 @@ export default function ProjectDetail({ project, nextProject }: { project: Publi
         {project.summary && <p className="mt-4 max-w-[65ch] text-lg leading-8 text-muted">{project.summary}</p>}
       </header>
       {project.cover && <div className="media-enter enter-delay-2"><ProjectCover image={project.cover} sizes="(max-width: 767px) 100vw, 85vw" /></div>}
-      <ScrollEntrance><dl className="mt-7 grid gap-4 border-y border-border py-5 sm:grid-cols-3">
-        {metadata.map(({ label, value }) => <div key={label} className="min-w-0 sm:border-l sm:border-border sm:pl-5 sm:first:border-0 sm:first:pl-0">
+      <ScrollEntrance><dl className="mt-7 grid gap-4 py-5 sm:grid-cols-3">
+        {metadata.map(({ label, value }) => <div key={label} className="min-w-0">
           <dt className="font-mono text-xs text-muted">{label}</dt>
           <dd className="mt-1 break-words text-base">{value}</dd>
         </div>)}
@@ -61,7 +61,7 @@ export default function ProjectDetail({ project, nextProject }: { project: Publi
           {links.map(({ label, href }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="group motion-control inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold hover:underline">{label} <ArrowUpRight size={16} aria-hidden="true" className="motion-arrow" /></a>)}
         </div>
       </ScrollEntrance></section>}
-      {nextProject && <nav aria-label="Next project" className="mt-12 border-t border-border pt-6"><ScrollEntrance>
+      {nextProject && <nav aria-label="Next project" className="mt-12 pt-6"><ScrollEntrance>
         <p className="font-mono text-xs text-muted">Next Project</p>
         <Link href={`/projects/${encodeURIComponent(nextProject.slug)}`} className="group motion-control mt-1 inline-flex min-h-11 items-center gap-2 text-lg font-semibold hover:underline">{nextProject.title} <ArrowUpRight size={18} aria-hidden="true" className="motion-arrow" /></Link>
       </ScrollEntrance></nav>}

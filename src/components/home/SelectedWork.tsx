@@ -185,10 +185,10 @@ export default function SelectedWork({ projects }: { projects: PublicProject[] }
   const occurrences = count === 1 ? [activePosition] : Array.from({ length: 5 }, (_, slot) => activePosition + slot - 2);
 
   return (
-    <section aria-labelledby="projects-heading" className="border-t border-border py-14 sm:py-20">
-      <ScrollEntrance grouped initialDelay={80}>
+    <section aria-labelledby="projects-heading" className="public-section-space">
+      <ScrollEntrance grouped initialDelay={80} threshold={0.12}>
         <div className="scroll-group public-container">
-          <div className="mb-7 flex items-end justify-between gap-4 sm:mb-9">
+          <div className="mb-10 flex items-end justify-between gap-4 sm:mb-12">
             <div>
               <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-muted">Selected work</p>
               <h2 id="projects-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">Projects</h2>
@@ -198,7 +198,7 @@ export default function SelectedWork({ projects }: { projects: PublicProject[] }
             </Link>
           </div>
           {count === 0 ? (
-            <p className="border-y border-border py-10 text-sm text-muted">No projects published yet.</p>
+            <p className="py-10 text-sm text-muted">No projects published yet.</p>
           ) : (
             <>
               <div
@@ -240,8 +240,7 @@ export default function SelectedWork({ projects }: { projects: PublicProject[] }
                         <ProjectCover
                           image={project.cover}
                           decorative
-                          sizes="(max-width: 639px) 76vw, (max-width: 1023px) 62vw, 58vw"
-                          shadow="default"
+                          sizes="(max-width: 639px) 76vw, (max-width: 1023px) 68vw, 64vw"
                           children={(
                             <div className="project-carousel-overlay absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/30 to-transparent p-4 text-white sm:p-6">
                               <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/75 sm:text-xs">{project.category}</p>
@@ -258,16 +257,6 @@ export default function SelectedWork({ projects }: { projects: PublicProject[] }
                   })}
                 </div>
               </div>
-              {count > 1 && <div className="home-project-indicators" role="group" aria-label="Choose a project">
-                {projects.map((project, index) => <button
-                  key={project.slug}
-                  type="button"
-                  aria-label={`Show project ${index + 1}: ${project.title}`}
-                  aria-current={index === currentIndex ? "true" : undefined}
-                  onClick={() => navigateTo(index)}
-                  className="home-project-indicator"
-                ><span aria-hidden="true" /></button>)}
-              </div>}
             </>
           )}
         </div>

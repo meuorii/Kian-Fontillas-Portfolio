@@ -22,7 +22,7 @@ export default function ProjectFilters({ projects }: { projects: readonly Public
   const visible = selected ? projects.filter((project) => project.category === selected) : projects;
   return (
     <>
-      <div role="group" aria-label="Filter projects" className="content-enter filter-enter enter-delay-1 flex flex-wrap gap-x-5 border-y border-border sm:gap-x-8">
+      <div role="group" aria-label="Filter projects" className="content-enter filter-enter enter-delay-1 flex flex-wrap gap-x-5 sm:gap-x-8">
         {filters.map(({ label, category }) => (
           <button key={label} type="button" aria-pressed={selected === category} onClick={() => choose(category)}
             className={`motion-control relative min-h-12 text-sm font-medium hover:text-foreground sm:text-base ${selected === category ? "text-foreground" : "text-muted"}`}>
@@ -33,9 +33,9 @@ export default function ProjectFilters({ projects }: { projects: readonly Public
       </div>
       <div aria-live="polite" className="mt-8 sm:mt-10">
         {visible.length === 0 ? (
-          <div className="border-y border-border py-7 text-muted">
+          <div className="py-7 text-muted">
             <p>{selected ? "No projects in this category." : "No projects published yet."}</p>
-            {selected && <button type="button" onClick={() => choose(null)} className="mt-2 min-h-11 text-sm font-semibold text-foreground underline underline-offset-4">Return to All</button>}
+            {selected && <button type="button" onClick={() => choose(null)} className="mt-2 min-h-11 text-sm font-semibold text-foreground hover:text-focus">Return to All</button>}
           </div>
         ) : (
           <div className={visible.length === 1

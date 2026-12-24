@@ -1,4 +1,5 @@
 export const emailAddress = "fontillaskian@gmail.com";
+export const githubAvatarUrl = "https://github.com/meuorii.png?size=80";
 
 export const socialLinks = [
   { label: "GitHub", href: "https://github.com/meuorii" },
