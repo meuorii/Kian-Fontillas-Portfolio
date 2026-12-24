@@ -24,7 +24,7 @@ Admin routes require development mode, the explicit flag and a loopback host. Mu
 
 ## Images and cleanup
 
-JPEG, PNG and WebP images up to 5 MB are staged under `kian-portfolio/projects`. A project can have up to 10 screenshots. The server issues asset IDs and records Cloudinary metadata. Saves claim staged images, and existing images can only be retained by their owning project. Replacements and removals clean up after the database change succeeds. Failed deletions retain their IDs for retry.
+JPEG, PNG and WebP images up to 5 MB each are staged under `kian-portfolio/projects`. There is no application-level screenshot-count limit. Cloudinary account limits still apply. Public image alt text is generated from the project title, screenshot order, and optional screenshot captions. Existing stored alt text is retained when available. The server issues asset IDs and records Cloudinary metadata. Saves claim staged images, and existing images can only be retained by their owning project. Replacements and removals clean up after the database change succeeds. Failed deletions retain their IDs for retry.
 
 Use Cleanup unused images on the management page to retry pending deletions and remove unreferenced attached assets or staged/reserved uploads older than 24 hours. Cleanup checks project references before deleting Cloudinary assets. Run it after abandoned editing sessions or a cleanup warning.
 

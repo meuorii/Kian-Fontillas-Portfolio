@@ -3,6 +3,8 @@ export type ProjectCategory = "Web Application" | "Mobile Application";
 export interface ProjectImage {
   src: string;
   alt: string;
+  width?: number;
+  height?: number;
   caption?: string;
 }
 

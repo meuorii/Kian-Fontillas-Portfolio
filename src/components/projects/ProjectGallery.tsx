@@ -54,7 +54,7 @@ export default function ProjectGallery({ images }: { images: readonly ProjectIma
           const visible = position === shown;
           return (
             <div key={position} aria-hidden={!visible} className={"gallery-layer " + (pending ? "gallery-pending" : visible && previous !== null ? "gallery-appear" : "")}>
-              <ProjectCover image={images[position]} sizes="(max-width: 767px) 100vw, 80vw"
+              <ProjectCover image={images[position]} sizes="(max-width: 767px) 100vw, 80vw" shadow="subtle"
                 onLoad={pending ? () => loaded(position) : undefined}
                 onError={pending ? () => failed(position) : undefined} />
             </div>
@@ -70,7 +70,7 @@ export default function ProjectGallery({ images }: { images: readonly ProjectIma
         <button type="button" aria-label="Next screenshot" onClick={() => move(1)} className="motion-control grid size-11 place-items-center rounded-md border border-border hover:bg-secondary"><ArrowRight size={18} aria-hidden="true" /></button>
         <div className="flex flex-wrap gap-2 sm:ml-3">
           {images.map((image, position) => <button key={image.src + "-" + position} type="button" aria-label={"Show screenshot " + (position + 1) + ": " + image.alt} aria-pressed={requested === position} onClick={() => select(position)} className={"motion-control relative min-h-11 w-16 overflow-hidden rounded-md border-2 sm:w-20 " + (requested === position ? "border-focus ring-1 ring-focus" : "border-border hover:border-muted")}>
-            <ProjectCover image={image} decorative sizes="80px" />
+            <ProjectCover image={image} decorative sizes="80px" shadow="none" />
           </button>)}
         </div>
       </div>}

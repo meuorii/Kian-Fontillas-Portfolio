@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Plus, X } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import {
   emptyProject, projectCategories, slugify, toProjectInput,
   type AdminProject, type FieldErrors, type ProjectInput, type ProjectStatus, type ProjectImage,
@@ -10,6 +10,8 @@ import {
 import { adminRequest, ApiFailure, jsonRequest } from "./api";
 import ImageFields from "./ImageFields";
 import ConfirmDialog from "./ConfirmDialog";
+import TechnologyPicker from "./TechnologyPicker";
+import { findTechnology, normalizeTechnologyName, technologyKey } from "@/data/technology-catalog";
 
 type SaveResult = { project: AdminProject; cleanupPending: boolean };
 const inputClass = "mt-2 w-full rounded-md border border-border bg-surface px-3.5 py-2.5 text-base text-foreground placeholder:text-muted";
@@ -33,7 +35,6 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
   const [form, setForm] = useState<ProjectInput>(initial);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
-  const [technology, setTechnology] = useState("");
   const [manualSlug, setManualSlug] = useState(!!project);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -41,7 +42,7 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const saving = useRef(false);
   const creationKey = useRef<string | null>(null);
-  const dirty = JSON.stringify(form) !== JSON.stringify(initial) || !!technology.trim();
+  const dirty = JSON.stringify(form) !== JSON.stringify(initial);
 
   useEffect(() => {
     if (!dirty) return;
@@ -76,15 +77,17 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
   function attributes(name: string) {
     return { id: name, "aria-invalid": !!errors[name], "aria-describedby": errors[name] ? name + "-error" : undefined };
   }
-  function addTechnology() {
-    const value = technology.trim().replace(/\s+/g, " ");
-    if (!value) return;
-    if (value.length > 60 || form.technologies.length >= 30) { setMessage("Use up to 30 technologies, with 60 characters each."); return; }
-    if (form.technologies.some((item) => item.toLowerCase() === value.toLowerCase())) {
-      setMessage("That technology is already listed."); return;
+  function addTechnology(input: string) {
+    const value = findTechnology(input)?.label ?? normalizeTechnologyName(input);
+    if (!value) return false;
+    if (value.length > 60 || form.technologies.length >= 30) { setMessage("Use up to 30 technologies, with 60 characters each."); return false; }
+    if (form.technologies.some((item) => technologyKey(item) === technologyKey(value))) {
+      setMessage("That technology is already listed."); return false;
     }
     update("technologies", [...form.technologies, value]);
-    setTechnology(""); setMessage("");
+    setErrors((previous) => { const next = { ...previous }; delete next.technologies; return next; });
+    setMessage("");
+    return true;
   }
   function leave() {
     if (onCancel) onCancel();
@@ -96,19 +99,9 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
   }
   async function save(status: ProjectStatus) {
     if (saving.current || uploading) return;
-    const pendingTechnology = technology.trim().replace(/\s+/g, " ");
-    const technologies = [...form.technologies];
-    if (pendingTechnology && !technologies.some((item) => item.toLowerCase() === pendingTechnology.toLowerCase())) {
-      if (technologies.length >= 30) {
-        setErrors({ technologies: "Use at most 30 technologies." });
-        document.getElementById("technology")?.focus();
-        return;
-      }
-      technologies.push(pendingTechnology);
-    }
     saving.current = true; setBusy(true); setErrors({}); setMessage("");
     try {
-      const payload = { ...form, technologies, status };
+      const payload = { ...form, status };
       const request = project ? jsonRequest("PATCH", { project: payload, revision: project.revision }) : jsonRequest("POST", payload);
       if (!project) {
         creationKey.current ??= window.crypto.randomUUID();
@@ -120,7 +113,7 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
       );
       const saved = toProjectInput(result.project);
       setInitial(saved);
-      setForm(saved); setTechnology("");
+      setForm(saved);
       if (onSaved) onSaved(result);
       else { router.push("/admin/projects?notice=" + (status === "published" ? "published" : "draft")); router.refresh(); }
     } catch (error) {
@@ -183,16 +176,12 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
               </section>
               <section className="space-y-3 border-t border-border pt-7">
                 <h2 className="text-xl font-semibold">Technologies</h2>
-                <label htmlFor="technology" className="text-sm text-muted">Add a technology</label>
-                <div className="flex gap-2">
-                  <input id="technology" value={technology} maxLength={60} onChange={(event) => setTechnology(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addTechnology(); } }} placeholder="Technology name" className={inputClass + " mt-0 min-w-0"} />
-                  <button type="button" onClick={addTechnology} className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-md border border-border px-3 text-sm font-medium hover:bg-secondary"><Plus size={16} aria-hidden="true" /> Add</button>
-                </div>
-                <ul className="flex flex-wrap gap-2">
-                  {form.technologies.map((item) => <li key={item} className="inline-flex items-center gap-1 rounded-md border border-border bg-secondary pl-3 text-sm">
-                    {item}<button type="button" aria-label={"Remove " + item} onClick={() => update("technologies", form.technologies.filter((entry) => entry !== item))} className="grid size-9 place-items-center"><X size={15} aria-hidden="true" /></button>
-                  </li>)}
-                </ul>
+                <TechnologyPicker
+                  value={form.technologies}
+                  onAdd={addTechnology}
+                  onRemove={(name) => update("technologies", form.technologies.filter((entry) => entry !== name))}
+                  disabled={busy || uploading}
+                />
                 {errors.technologies && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{errors.technologies}</p>}
               </section>
               <section className="space-y-4 border-t border-border pt-7">

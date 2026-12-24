@@ -36,6 +36,8 @@
   --muted: #52525B;
   --border: #E4E4E7;
   --focus: #007A99;
+  --project-image-shadow: 0 12px 20px -14px rgba(24, 24, 27, 0.38), 0 3px 7px -4px rgba(24, 24, 27, 0.16);
+  --project-gallery-shadow: 0 10px 17px -13px rgba(24, 24, 27, 0.3), 0 2px 5px -3px rgba(24, 24, 27, 0.12);
 }
 
 .dark {
@@ -47,6 +49,8 @@
   --muted: #A1A1AA;
   --border: #303036;
   --focus: #00C9FF;
+  --project-image-shadow: 0 14px 24px -16px rgba(0, 0, 0, 0.8), 0 4px 8px -5px rgba(0, 0, 0, 0.58);
+  --project-gallery-shadow: 0 12px 19px -15px rgba(0, 0, 0, 0.68), 0 3px 6px -4px rgba(0, 0, 0, 0.48);
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
@@ -59,6 +63,13 @@ body { background: var(--background); color: var(--foreground); }
   max-width: 1280px;
   margin-inline: auto;
   padding-inline: clamp(20px, 4.5vw, 64px);
+}
+
+.project-image-viewport { border-radius: 8px; }
+.project-image-shadow { box-shadow: var(--project-image-shadow); }
+.project-image-shadow-subtle { box-shadow: var(--project-gallery-shadow); }
+@media (min-width: 640px) {
+  .project-image-viewport { border-radius: 10px; }
 }
 
 .reading-container {
@@ -158,6 +169,7 @@ body { background: var(--background); color: var(--foreground); }
 @keyframes slide-brighten { from { opacity: .6; } to { opacity: 1; } }
 @media (max-width: 639px) {
   .carousel-stage { --slide-width: 100%; }
+  .carousel-stage { padding: 12px; margin: -12px 8px; }
 }
 
 .mobile-menu-panel {

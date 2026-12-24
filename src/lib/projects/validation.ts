@@ -71,17 +71,17 @@ export function validateProject(raw: unknown): ProjectInput {
   const image = (value: unknown, key: string): ImageSelection | null => {
     if (!record(value) || Object.keys(value).some((field) => !["assetId", "alt", "caption"].includes(field)) ||
         typeof value.assetId !== "string" || !assetIdPattern.test(value.assetId) ||
-        typeof value.alt !== "string" || typeof value.caption !== "string") {
+        (value.alt !== undefined && typeof value.alt !== "string") || typeof value.caption !== "string") {
       errors[key] = "Select a valid uploaded image."; return null;
     }
-    const alt = value.alt.trim().replace(/\s+/g, " ");
+    const alt = typeof value.alt === "string" ? value.alt.trim().replace(/\s+/g, " ") : "";
     const caption = value.caption.trim();
     if (alt.length > 200 || caption.length > 300) errors[key] = "Image text is too long.";
-    return { assetId: value.assetId, alt, caption };
+    return { assetId: value.assetId, ...(alt ? { alt } : {}), caption };
   };
   const cover = raw.cover === null ? null : image(raw.cover, "cover");
   const screenshots: ImageSelection[] = [];
-  if (!Array.isArray(raw.screenshots) || raw.screenshots.length > 10) errors.screenshots = "Use at most 10 screenshots.";
+  if (!Array.isArray(raw.screenshots)) errors.screenshots = "Enter a valid screenshot list.";
   else raw.screenshots.forEach((item, index) => {
     const parsed = image(item, "screenshots." + index);
     if (parsed) screenshots.push(parsed);
@@ -92,8 +92,7 @@ export function validateProject(raw: unknown): ProjectInput {
     if (!shortDescription) errors.shortDescription = "Enter a short description.";
     if (!description) errors.description = "Enter a description.";
     if (!category) errors.category = "Choose a category.";
-    if (!cover || !cover.alt) errors.cover = "Upload a cover and provide alt text.";
-    screenshots.forEach((item, index) => { if (!item.alt) errors["screenshots." + index] = "Enter alt text."; });
+    if (!cover) errors.cover = "Upload a cover image.";
   }
   if (Object.keys(errors).length) throw new ProjectError(400, "Check the highlighted fields.", errors);
   return {

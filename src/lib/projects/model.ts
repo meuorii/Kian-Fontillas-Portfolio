@@ -9,7 +9,7 @@ export interface StoredImage {
   width: number;
   height: number;
   format: string;
-  alt: string;
+  alt?: string;
   caption: string;
 }
 

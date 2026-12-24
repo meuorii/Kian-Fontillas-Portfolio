@@ -44,7 +44,7 @@ export function projectImages(project: Pick<ProjectDocument, "coverImage" | "scr
 
 // Only freshly staged assets can be claimed. Existing images must already belong to this project.
 export async function resolveImages(
-  selections: { assetId: string; alt: string; caption: string }[],
+  selections: { assetId: string; alt?: string; caption: string }[],
   current: ProjectDocument | null,
   ownerId: ObjectId,
 ) {
@@ -67,7 +67,7 @@ export async function resolveImages(
         claimed.push(asset._id);
         image = { ...asset.image, alt: "", caption: "" };
       }
-      images.push({ ...image, alt: selection.alt, caption: selection.caption });
+      images.push({ ...image, alt: selection.alt?.trim() || image.alt || "", caption: selection.caption });
     }
     return { images, claimed };
   } catch (error) {

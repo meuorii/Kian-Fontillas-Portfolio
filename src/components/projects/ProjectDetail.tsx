@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import ScrollEntrance from "@/components/site/ScrollEntrance";
 import ProjectCover from "./ProjectCover";
 import ProjectGallery from "./ProjectGallery";
+import TechnologyIcon from "@/components/technology/TechnologyIcon";
+import { findTechnology } from "@/data/technology-catalog";
 import type { PublicProject } from "@/types/public-project";
 
 export default function ProjectDetail({ project, nextProject }: { project: PublicProject; nextProject?: PublicProject }) {
@@ -41,7 +43,15 @@ export default function ProjectDetail({ project, nextProject }: { project: Publi
         </ScrollEntrance></section>}
         {project.technologies.length > 0 && <section><ScrollEntrance>
           <h2 className="text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">Technologies</h2>
-          <p className="mt-3 leading-7 text-muted">{project.technologies.join(" · ")}</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {project.technologies.map((technology, index) => {
+              const displayName = findTechnology(technology)?.label ?? technology;
+              return <li key={`${technology}-${index}`} className="inline-flex min-h-10 min-w-0 max-w-full items-center gap-2 rounded-md border border-border bg-secondary px-3 py-2 text-sm">
+                <TechnologyIcon name={displayName} size={22} />
+                <span className="min-w-0 break-words">{displayName}</span>
+              </li>;
+            })}
+          </ul>
         </ScrollEntrance></section>}
       </div>
       {!!project.screenshots?.length && <ScrollEntrance><ProjectGallery images={project.screenshots} /></ScrollEntrance>}

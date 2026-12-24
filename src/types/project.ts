@@ -5,7 +5,7 @@ export type ProjectStatus = "draft" | "published";
 
 export interface ImageSelection {
   assetId: string;
-  alt: string;
+  alt?: string;
   caption: string;
 }
 
