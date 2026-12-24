@@ -59,6 +59,12 @@ export default function ImageFields({ mode, value, previews, onChange, busy, onB
     [screenshots[index], screenshots[target]] = [screenshots[target], screenshots[index]];
     onChange({ cover: value.cover, screenshots });
   }
+  function updateScreenshot(index: number, caption: string) {
+    const screenshots = value.screenshots.map((screenshot, screenshotIndex) =>
+      screenshotIndex === index ? { ...screenshot, caption } : screenshot
+    );
+    onChange({ cover: value.cover, screenshots });
+  }
   const fileControl = (kind: "cover" | "screenshots") => <label className={`motion-control inline-flex min-h-11 cursor-pointer items-center rounded-md border border-border px-3 text-sm font-medium focus-within:outline-2 focus-within:outline-focus ${busy ? "opacity-60" : "hover:bg-secondary"}`}>
     {kind === "cover" ? (value.cover ? "Replace cover" : "Upload cover") : "Add screenshots"}
     <input id={kind === "cover" && value.cover ? "cover-upload" : kind} type="file" accept="image/jpeg,image/png,image/webp" multiple={kind === "screenshots"} disabled={busy}
@@ -86,7 +92,7 @@ export default function ImageFields({ mode, value, previews, onChange, busy, onB
           {value.screenshots.map((item, index) => <div key={item.assetId} className="min-w-0 space-y-2">
             {preview(item)}
             <label className="block text-sm text-muted">Caption (optional)
-              <input maxLength={300} value={item.caption} onChange={(event) => updateScreenshot(index, { caption: event.target.value })} className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-foreground" />
+              <input maxLength={300} value={item.caption} onChange={(event) => updateScreenshot(index, event.target.value)} className="mt-1 w-full rounded-md border border-border bg-surface px-3 py-2.5 text-foreground" />
             </label>
             <div className="flex items-center gap-1">
               <button type="button" aria-label="Move screenshot earlier" disabled={busy || index === 0} onClick={() => reorder(index, -1)} className="grid size-11 place-items-center rounded-md border border-border disabled:opacity-40"><ArrowUp size={17} aria-hidden="true" /></button>
