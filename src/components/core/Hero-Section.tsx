@@ -1,17 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+
 import Image from "next/image";
 import { ArrowUpRight, Download } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa6";
 import { IoMailOutline } from "react-icons/io5";
 
 export default function HeroSection() {
-    const [isVisible, setIsVisible] = useState(false);
-
-    useEffect(() => {
-        setIsVisible(true);
-    }, []);
+    const isVisible = true;
 
     const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
         e.preventDefault();
@@ -71,7 +67,7 @@ export default function HeroSection() {
                             <div className="w-10 h-0.75 sm:w-14 bg-linear-to-r from-[#00C9FF] to-[#92FE9D]" />
                             <h1 className="text-xl sm:text-3xl md:text-4xl font-black tracking-tight leading-[1.1] text-foreground">
                                 Hi, <br />
-                                I'm <span className="bg-linear-to-r from-[#00B8E8] to-[#92FE9D] bg-clip-text text-transparent">Kian J. Fontillas</span>
+                                I&apos;m <span className="bg-linear-to-r from-[#00B8E8] to-[#92FE9D] bg-clip-text text-transparent">Kian J. Fontillas</span>
                             </h1>
                             <p className="text-foreground/75 text-[10px] sm:text-xs leading-relaxed max-w-sm font-normal">
                                 I am a Software Engineer and Full Stack Developer. I am always eager to grow, learn new technologies, and improve my skills to make a meaningful impact.
@@ -138,7 +134,7 @@ export default function HeroSection() {
                         <div className="space-y-4">
                             <h1 className="text-4xl xl:text-6xl font-black tracking-tight leading-[1.1] text-foreground">
                                 Hi, <br />
-                                I'm <span className="bg-linear-to-r from-[#00B8E8] to-[#92FE9D] bg-clip-text text-transparent">Kian J. Fontillas</span>
+                                I&apos;m <span className="bg-linear-to-r from-[#00B8E8] to-[#92FE9D] bg-clip-text text-transparent">Kian J. Fontillas</span>
                             </h1>
                             <p className="text-foreground/75 text-xs xl:text-sm leading-relaxed max-w-sm font-normal">
                                 I am a Software Engineer and Full Stack Developer. I am always eager to grow, learn new technologies, and improve my skills so I can build better solutions and make a meaningful impact in the tech industry.

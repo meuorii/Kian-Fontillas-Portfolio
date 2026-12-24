@@ -29,8 +29,8 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
   project?: AdminProject; onSaved?: (result: SaveResult) => void; onCancel?: () => void;
 }) {
   const router = useRouter();
-  const initial = useRef(project ? toProjectInput(project) : emptyProject());
-  const [form, setForm] = useState<ProjectInput>(initial.current);
+  const [initial, setInitial] = useState<ProjectInput>(() => project ? toProjectInput(project) : emptyProject());
+  const [form, setForm] = useState<ProjectInput>(initial);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [message, setMessage] = useState("");
   const [technology, setTechnology] = useState("");
@@ -41,7 +41,7 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const saving = useRef(false);
   const creationKey = useRef<string | null>(null);
-  const dirty = JSON.stringify(form) !== JSON.stringify(initial.current) || !!technology.trim();
+  const dirty = JSON.stringify(form) !== JSON.stringify(initial) || !!technology.trim();
 
   useEffect(() => {
     if (!dirty) return;
@@ -118,8 +118,9 @@ export default function ProjectForm({ project, onSaved, onCancel }: {
         project ? "/api/admin/projects/" + project.id : "/api/admin/projects",
         request,
       );
-      initial.current = toProjectInput(result.project);
-      setForm(initial.current); setTechnology("");
+      const saved = toProjectInput(result.project);
+      setInitial(saved);
+      setForm(saved); setTechnology("");
       if (onSaved) onSaved(result);
       else { router.push("/admin/projects?notice=" + (status === "published" ? "published" : "draft")); router.refresh(); }
     } catch (error) {

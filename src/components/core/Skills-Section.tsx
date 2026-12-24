@@ -94,7 +94,7 @@ export default function SkillsSection() {
                             A chosen list of computer languages, code frameworks, and smart tools that I use to turn ideas into clean, fast, and easy-to-use apps.
                         </p>
                         <div className="flex items-start gap-2 pl-4 text-[11px] font-mono text-text-dim theme-transition">
-                            <span className="text-[#00C9FF] font-bold">//</span>
+                            <span className="text-[#00C9FF] font-bold">{"//"}</span>
                             <p className="leading-normal">
                                 Always improving. Ready to adapt and <span className="text-text-muted font-semibold">excited to learn new things</span>, try new tools, and find the best answers to tricky problems.
                             </p>
@@ -144,7 +144,7 @@ export default function SkillsSection() {
                             {/* Bottom Identity Shelf */}
                             <div className="mt-8 pt-4 border-t border-card-border/60 flex items-center justify-between theme-transition">
                                 <span className="text-[10px] font-mono tracking-widest text-text-dim uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-300 theme-transition">
-                                    // tools_used
+                                    {"/" + "/ tools_used"}
                                 </span>
                                 <div className="inline-block transition-transform duration-300 group-hover:translate-x-1">
                                     <img

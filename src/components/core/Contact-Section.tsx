@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Sparkles, Copy, Check, ArrowUpRight, Activity, Send } from "lucide-react";
+import { Sparkles, Copy, Check, ArrowUpRight, Send } from "lucide-react";
 import { FaGithub, FaLinkedinIn, FaFacebookF } from "react-icons/fa6";
 import emailjs from "@emailjs/browser";
 
@@ -100,7 +100,7 @@ export default function ContactSection() {
 
                     <h2 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.08]">
                         Have a project in mind? <br />
-                        Let's build something{" "}
+                        Let&apos;s build something{" "}
                         <span className="bg-linear-to-r from-[#00C9FF] to-[#92FE9D] bg-clip-text text-transparent">
                             amazing together.
                         </span>
