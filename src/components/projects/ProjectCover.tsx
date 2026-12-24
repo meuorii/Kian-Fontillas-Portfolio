@@ -1,13 +1,15 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { ProjectImage } from "@/types/public-project";
 
-export default function ProjectCover({ image, decorative = false, sizes = "(max-width: 767px) 100vw, 50vw", onLoad, onError, shadow = "default" }: {
+export default function ProjectCover({ image, decorative = false, sizes = "(max-width: 767px) 100vw, 50vw", onLoad, onError, shadow = "default", children }: {
   image?: ProjectImage;
   decorative?: boolean;
   sizes?: string;
   onLoad?: () => void;
   onError?: () => void;
   shadow?: "default" | "subtle" | "none";
+  children?: ReactNode;
 }) {
   const aspectRatio = image && typeof image.width === "number" && typeof image.height === "number"
     && Number.isFinite(image.width) && Number.isFinite(image.height) && image.width > 0 && image.height > 0
@@ -25,9 +27,13 @@ export default function ProjectCover({ image, decorative = false, sizes = "(max-
           <div className="project-image-viewport absolute inset-0 overflow-hidden">
             <Image src={image.src} alt={decorative ? "" : image.alt} fill sizes={sizes} onLoad={onLoad} onError={onError}
               className="object-contain" />
+            {children}
           </div>
         </div>
-      ) : <div className="flex size-full items-center justify-center text-sm text-muted">Cover unavailable</div>}
+      ) : <div className="project-image-viewport relative flex size-full items-center justify-center overflow-hidden text-sm text-muted">
+        Cover unavailable
+        {children}
+      </div>}
     </div>
   );
 }
